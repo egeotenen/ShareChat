@@ -1,0 +1,7 @@
+platform,len_bin,n,median_gap_s,median_read_s,share_too_fast
+chatgpt,≤50,57832,62.0,4.56,0.019
+chatgpt,51–200,62080,78.404,25.2,0.15
+chatgpt,201–500,52202,99.248,78.0,0.409
+chatgpt,501–1k,39318,123.921,163.68,0.601
+chatgpt,1k–2k,18139,133.484,313.44,0.764
+chatgpt,>2k,3812,167.695,589.68,0.869
