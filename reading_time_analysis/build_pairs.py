@@ -12,9 +12,12 @@ VALID = {"specific_info","computer_programming","tutoring_or_teaching","other","
  "games_and_role_play","creative_ideation","generate_or_retrieve_other_media"}
 ALIAS = {"translate":"translation","create_or_retrieve_other_media":"generate_or_retrieve_other_media"}
 
-df = pd.read_csv(f"{DATA}/chatgpt_results_final_language_filtered.csv",
-                 usecols=["url","message_index","role","plain_text","model","message_create_time","detected_language_final","topic"],
-                 dtype={"plain_text":str})
+CSV = f"{DATA}/chatgpt_results_final_language_filtered.csv"
+COLS = ["url","message_index","role","plain_text","model","message_create_time","detected_language_final","topic"]
+hdr = pd.read_csv(CSV, nrows=0).columns
+df = pd.read_csv(CSV, usecols=[c for c in COLS if c in hdr], dtype={"plain_text":str})
+if "topic" not in df:   # public release has no intent labels; topics come from topics.py / emotion_pace.py
+    df["topic"] = np.nan
 df["t"] = pd.to_numeric(df.message_create_time.astype(str).str.replace("ts:","",regex=False), errors="coerce")
 df["words"] = df.plain_text.fillna("").str.split().str.len()
 tp = df.topic.astype(str).str.strip().str.strip("*").str.strip().replace(ALIAS)
